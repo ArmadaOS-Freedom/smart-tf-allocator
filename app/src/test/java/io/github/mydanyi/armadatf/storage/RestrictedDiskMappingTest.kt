@@ -89,6 +89,15 @@ class RestrictedDiskMappingTest {
     }
 
     @Test
+    fun vendorDiskIdWithUnderscoreStillMapsThePhysicalDevice() {
+        val mapped = mapDisk(FakeDiskInfo(id = "disk:179_0"))
+
+        assertTrue("vendor disk ids use an underscore on some Android 16 builds", mapped.isSd)
+        assertEquals("disk:179_0", mapped.id)
+        assertEquals("", mapped.cid)
+    }
+
+    @Test
     fun diskWithoutTheSdFlagIsNotSdAndCannotBePlanned() {
         val mapped = mapDisk(FakeDiskInfo(flags = FLAG_ADOPTABLE))
 

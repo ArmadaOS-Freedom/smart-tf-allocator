@@ -63,8 +63,9 @@ class NativeStorage {
     /**
      * Returns a snapshot of every physical disk the platform knows about.
      *
-     * Only disks whose `id` parses as `disk:<major>,<minor>` and whose SD flag
-     * is set are marked [DiskSnapshot.isSd]. The sysfs `device/type` is always
+     * Only disks whose `id` parses as `disk:<major>,<minor>` or the vendor
+     * equivalent `disk:<major>_<minor>` and whose SD flag is set are marked
+     * [DiskSnapshot.isSd]. The sysfs `device/type` is always
      * authoritative when it is readable; a known non-SD type is rejected. On
      * firmware that hides those attributes, the SD flag is trusted only together
      * with a valid native removable MMC `sysPath`. Non-SD disks are still listed
@@ -406,7 +407,14 @@ class NativeStorage {
         /** `DiskInfo.FLAG_SD` (bit 2, value 4). */
         const val FLAG_SD = 4
 
-        val DISK_ID_REGEX = Regex("^disk:(\\d+),(\\d+)$")
+        /**
+         * AOSP normally formats the id as `disk:<major>,<minor>`.  Several
+         * Android 15/16 vendor storage services (including the AYANEO/Armada
+         * firmware) expose the same Linux device as `disk:<major>_<minor>`.
+         * Both forms identify the same block device; rejecting the latter
+         * makes a mounted card disappear from the allocator entirely.
+         */
+        val DISK_ID_REGEX = Regex("^disk:(\\d+)[,_](\\d+)$")
     }
 }
 
