@@ -57,6 +57,8 @@ Enable **Logs** to view runtime events and use **Copy logs** to include them in 
 
 ## Build from source
 
+Before submitting changes, read the [ArmadaOS Freedom contribution guide](https://github.com/ArmadaOS-Freedom/armadaos-freedom/blob/main/CONTRIBUTING.md) and [this repository’s review and verification instructions](AGENTS.md).
+
 Use JDK 17 and Android SDK 35. Gradle and plugin versions are pinned in the project.
 
 ```sh
