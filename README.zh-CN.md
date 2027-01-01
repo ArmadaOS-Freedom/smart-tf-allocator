@@ -57,7 +57,7 @@
 
 ## 从源码构建
 
-提交改动前请阅读[组织贡献指南](https://github.com/ArmadaOS-Freedom/.github/blob/main/CONTRIBUTING.zh-CN.md)和[本仓自审与验证指引](AGENTS.md)。
+提交改动前请阅读[ArmadaOS Freedom 贡献指南](https://github.com/ArmadaOS-Freedom/armadaos-freedom/blob/main/CONTRIBUTING.zh-CN.md)和[本仓自审与验证指引](AGENTS.md)。
 
 需要 JDK 17 和 Android SDK 35，Gradle 及插件版本已在项目中固定。
 
